@@ -41,7 +41,7 @@ message ManagedVM {
   repeated ManagedVMDisk disks = 9;
   bool encrypted = 10;
   bool backup = 11;
-  bool gen1 = 12;
+  string hardware_platform = 12;
 }
 
 message ManagedVMDisk {
@@ -87,14 +87,14 @@ message ManagedVMUsage {
 message ManagedVMCpuUsage {
   uint64 cpus = 1;
   string availability = 2;
-  bool gen1 = 3;
+  string hardware_platform = 3;
   google.protobuf.Duration lifetime = 4;
 }
 
 message ManagedVMMemoryUsage {
   uint64 memory = 1;
   string availability = 2;
-  bool gen1 = 3;
+  string hardware_platform = 3;
   google.protobuf.Duration lifetime = 4;
 }
 

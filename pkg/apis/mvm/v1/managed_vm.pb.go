@@ -141,21 +141,21 @@ func (x *ManagedVMReport) GetBillableFrom() *timestamppb.Timestamp {
 }
 
 type ManagedVM struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uuid          string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
-	Hostname      string                 `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
-	Fqdn          string                 `protobuf:"bytes,3,opt,name=fqdn,proto3" json:"fqdn,omitempty"`
-	Cpus          uint64                 `protobuf:"varint,4,opt,name=cpus,proto3" json:"cpus,omitempty"`
-	Memory        uint64                 `protobuf:"varint,5,opt,name=memory,proto3" json:"memory,omitempty"`
-	Image         string                 `protobuf:"bytes,6,opt,name=image,proto3" json:"image,omitempty"`
-	Serviceclass  string                 `protobuf:"bytes,7,opt,name=serviceclass,proto3" json:"serviceclass,omitempty"`
-	Availability  string                 `protobuf:"bytes,8,opt,name=availability,proto3" json:"availability,omitempty"`
-	Disks         []*ManagedVMDisk       `protobuf:"bytes,9,rep,name=disks,proto3" json:"disks,omitempty"`
-	Encrypted     bool                   `protobuf:"varint,10,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
-	Backup        bool                   `protobuf:"varint,11,opt,name=backup,proto3" json:"backup,omitempty"`
-	Gen1          bool                   `protobuf:"varint,12,opt,name=gen1,proto3" json:"gen1,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Uuid             string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	Hostname         string                 `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	Fqdn             string                 `protobuf:"bytes,3,opt,name=fqdn,proto3" json:"fqdn,omitempty"`
+	Cpus             uint64                 `protobuf:"varint,4,opt,name=cpus,proto3" json:"cpus,omitempty"`
+	Memory           uint64                 `protobuf:"varint,5,opt,name=memory,proto3" json:"memory,omitempty"`
+	Image            string                 `protobuf:"bytes,6,opt,name=image,proto3" json:"image,omitempty"`
+	Serviceclass     string                 `protobuf:"bytes,7,opt,name=serviceclass,proto3" json:"serviceclass,omitempty"`
+	Availability     string                 `protobuf:"bytes,8,opt,name=availability,proto3" json:"availability,omitempty"`
+	Disks            []*ManagedVMDisk       `protobuf:"bytes,9,rep,name=disks,proto3" json:"disks,omitempty"`
+	Encrypted        bool                   `protobuf:"varint,10,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
+	Backup           bool                   `protobuf:"varint,11,opt,name=backup,proto3" json:"backup,omitempty"`
+	HardwarePlatform string                 `protobuf:"bytes,12,opt,name=hardware_platform,json=hardwarePlatform,proto3" json:"hardware_platform,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ManagedVM) Reset() {
@@ -265,11 +265,11 @@ func (x *ManagedVM) GetBackup() bool {
 	return false
 }
 
-func (x *ManagedVM) GetGen1() bool {
+func (x *ManagedVM) GetHardwarePlatform() string {
 	if x != nil {
-		return x.Gen1
+		return x.HardwarePlatform
 	}
-	return false
+	return ""
 }
 
 type ManagedVMDisk struct {
@@ -641,13 +641,13 @@ func (x *ManagedVMUsage) GetBackup() bool {
 }
 
 type ManagedVMCpuUsage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Cpus          uint64                 `protobuf:"varint,1,opt,name=cpus,proto3" json:"cpus,omitempty"`
-	Availability  string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
-	Gen1          bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
-	Lifetime      *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Cpus             uint64                 `protobuf:"varint,1,opt,name=cpus,proto3" json:"cpus,omitempty"`
+	Availability     string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
+	HardwarePlatform string                 `protobuf:"bytes,3,opt,name=hardware_platform,json=hardwarePlatform,proto3" json:"hardware_platform,omitempty"`
+	Lifetime         *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ManagedVMCpuUsage) Reset() {
@@ -694,11 +694,11 @@ func (x *ManagedVMCpuUsage) GetAvailability() string {
 	return ""
 }
 
-func (x *ManagedVMCpuUsage) GetGen1() bool {
+func (x *ManagedVMCpuUsage) GetHardwarePlatform() string {
 	if x != nil {
-		return x.Gen1
+		return x.HardwarePlatform
 	}
-	return false
+	return ""
 }
 
 func (x *ManagedVMCpuUsage) GetLifetime() *durationpb.Duration {
@@ -709,13 +709,13 @@ func (x *ManagedVMCpuUsage) GetLifetime() *durationpb.Duration {
 }
 
 type ManagedVMMemoryUsage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Memory        uint64                 `protobuf:"varint,1,opt,name=memory,proto3" json:"memory,omitempty"`
-	Availability  string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
-	Gen1          bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
-	Lifetime      *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Memory           uint64                 `protobuf:"varint,1,opt,name=memory,proto3" json:"memory,omitempty"`
+	Availability     string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
+	HardwarePlatform string                 `protobuf:"bytes,3,opt,name=hardware_platform,json=hardwarePlatform,proto3" json:"hardware_platform,omitempty"`
+	Lifetime         *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ManagedVMMemoryUsage) Reset() {
@@ -762,11 +762,11 @@ func (x *ManagedVMMemoryUsage) GetAvailability() string {
 	return ""
 }
 
-func (x *ManagedVMMemoryUsage) GetGen1() bool {
+func (x *ManagedVMMemoryUsage) GetHardwarePlatform() string {
 	if x != nil {
-		return x.Gen1
+		return x.HardwarePlatform
 	}
-	return false
+	return ""
 }
 
 func (x *ManagedVMMemoryUsage) GetLifetime() *durationpb.Duration {
@@ -966,7 +966,7 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\t \x01(\bR\bbillable\x12D\n" +
 	"\rbillable_from\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x00R\fbillableFrom\x88\x01\x01B\x10\n" +
-	"\x0e_billable_from\"\xe4\x02\n" +
+	"\x0e_billable_from\"\xfd\x02\n" +
 	"\tManagedVM\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x12\n" +
@@ -979,8 +979,8 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\x05disks\x18\t \x03(\v2).fits.api.accounting.mvm.v1.ManagedVMDiskR\x05disks\x12\x1c\n" +
 	"\tencrypted\x18\n" +
 	" \x01(\bR\tencrypted\x12\x16\n" +
-	"\x06backup\x18\v \x01(\bR\x06backup\x12\x12\n" +
-	"\x04gen1\x18\f \x01(\bR\x04gen1\"7\n" +
+	"\x06backup\x18\v \x01(\bR\x06backup\x12+\n" +
+	"\x11hardware_platform\x18\f \x01(\tR\x10hardwarePlatform\"7\n" +
 	"\rManagedVMDisk\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x04R\x04size\"\xcc\x01\n" +
@@ -1020,16 +1020,16 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\x0f \x01(\bR\bbillable\x12?\n" +
 	"\rbillable_from\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\fbillableFrom\x12\x1c\n" +
 	"\tencrypted\x18\x11 \x01(\bR\tencrypted\x12\x16\n" +
-	"\x06backup\x18\x12 \x01(\bR\x06backup\"\x96\x01\n" +
+	"\x06backup\x18\x12 \x01(\bR\x06backup\"\xaf\x01\n" +
 	"\x11ManagedVMCpuUsage\x12\x12\n" +
 	"\x04cpus\x18\x01 \x01(\x04R\x04cpus\x12\"\n" +
-	"\favailability\x18\x02 \x01(\tR\favailability\x12\x12\n" +
-	"\x04gen1\x18\x03 \x01(\bR\x04gen1\x125\n" +
-	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\x9d\x01\n" +
+	"\favailability\x18\x02 \x01(\tR\favailability\x12+\n" +
+	"\x11hardware_platform\x18\x03 \x01(\tR\x10hardwarePlatform\x125\n" +
+	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\xb6\x01\n" +
 	"\x14ManagedVMMemoryUsage\x12\x16\n" +
 	"\x06memory\x18\x01 \x01(\x04R\x06memory\x12\"\n" +
-	"\favailability\x18\x02 \x01(\tR\favailability\x12\x12\n" +
-	"\x04gen1\x18\x03 \x01(\bR\x04gen1\x125\n" +
+	"\favailability\x18\x02 \x01(\tR\favailability\x12+\n" +
+	"\x11hardware_platform\x18\x03 \x01(\tR\x10hardwarePlatform\x125\n" +
 	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\xaa\x01\n" +
 	"\x13ManagedVMImageUsage\x12\x14\n" +
 	"\x05image\x18\x01 \x01(\tR\x05image\x12\"\n" +
