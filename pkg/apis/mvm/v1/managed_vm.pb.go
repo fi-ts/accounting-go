@@ -153,6 +153,7 @@ type ManagedVM struct {
 	Disks         []*ManagedVMDisk       `protobuf:"bytes,9,rep,name=disks,proto3" json:"disks,omitempty"`
 	Encrypted     bool                   `protobuf:"varint,10,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
 	Backup        bool                   `protobuf:"varint,11,opt,name=backup,proto3" json:"backup,omitempty"`
+	Gen1          bool                   `protobuf:"varint,12,opt,name=gen1,proto3" json:"gen1,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -260,6 +261,13 @@ func (x *ManagedVM) GetEncrypted() bool {
 func (x *ManagedVM) GetBackup() bool {
 	if x != nil {
 		return x.Backup
+	}
+	return false
+}
+
+func (x *ManagedVM) GetGen1() bool {
+	if x != nil {
+		return x.Gen1
 	}
 	return false
 }
@@ -633,13 +641,13 @@ func (x *ManagedVMUsage) GetBackup() bool {
 }
 
 type ManagedVMCpuUsage struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Cpus             uint64                 `protobuf:"varint,1,opt,name=cpus,proto3" json:"cpus,omitempty"`
-	HighAvailability bool                   `protobuf:"varint,2,opt,name=high_availability,json=highAvailability,proto3" json:"high_availability,omitempty"`
-	Gen1             bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
-	Lifetime         *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cpus          uint64                 `protobuf:"varint,1,opt,name=cpus,proto3" json:"cpus,omitempty"`
+	Availability  string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
+	Gen1          bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
+	Lifetime      *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ManagedVMCpuUsage) Reset() {
@@ -679,11 +687,11 @@ func (x *ManagedVMCpuUsage) GetCpus() uint64 {
 	return 0
 }
 
-func (x *ManagedVMCpuUsage) GetHighAvailability() bool {
+func (x *ManagedVMCpuUsage) GetAvailability() string {
 	if x != nil {
-		return x.HighAvailability
+		return x.Availability
 	}
-	return false
+	return ""
 }
 
 func (x *ManagedVMCpuUsage) GetGen1() bool {
@@ -701,13 +709,13 @@ func (x *ManagedVMCpuUsage) GetLifetime() *durationpb.Duration {
 }
 
 type ManagedVMMemoryUsage struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Memory           uint64                 `protobuf:"varint,1,opt,name=memory,proto3" json:"memory,omitempty"`
-	HighAvailability bool                   `protobuf:"varint,2,opt,name=high_availability,json=highAvailability,proto3" json:"high_availability,omitempty"`
-	Gen1             bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
-	Lifetime         *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Memory        uint64                 `protobuf:"varint,1,opt,name=memory,proto3" json:"memory,omitempty"`
+	Availability  string                 `protobuf:"bytes,2,opt,name=availability,proto3" json:"availability,omitempty"`
+	Gen1          bool                   `protobuf:"varint,3,opt,name=gen1,proto3" json:"gen1,omitempty"`
+	Lifetime      *durationpb.Duration   `protobuf:"bytes,4,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ManagedVMMemoryUsage) Reset() {
@@ -747,11 +755,11 @@ func (x *ManagedVMMemoryUsage) GetMemory() uint64 {
 	return 0
 }
 
-func (x *ManagedVMMemoryUsage) GetHighAvailability() bool {
+func (x *ManagedVMMemoryUsage) GetAvailability() string {
 	if x != nil {
-		return x.HighAvailability
+		return x.Availability
 	}
-	return false
+	return ""
 }
 
 func (x *ManagedVMMemoryUsage) GetGen1() bool {
@@ -958,7 +966,7 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\t \x01(\bR\bbillable\x12D\n" +
 	"\rbillable_from\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x00R\fbillableFrom\x88\x01\x01B\x10\n" +
-	"\x0e_billable_from\"\xd0\x02\n" +
+	"\x0e_billable_from\"\xe4\x02\n" +
 	"\tManagedVM\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x12\n" +
@@ -971,7 +979,8 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\x05disks\x18\t \x03(\v2).fits.api.accounting.mvm.v1.ManagedVMDiskR\x05disks\x12\x1c\n" +
 	"\tencrypted\x18\n" +
 	" \x01(\bR\tencrypted\x12\x16\n" +
-	"\x06backup\x18\v \x01(\bR\x06backup\"7\n" +
+	"\x06backup\x18\v \x01(\bR\x06backup\x12\x12\n" +
+	"\x04gen1\x18\f \x01(\bR\x04gen1\"7\n" +
 	"\rManagedVMDisk\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x04R\x04size\"\xcc\x01\n" +
@@ -1011,15 +1020,15 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\x0f \x01(\bR\bbillable\x12?\n" +
 	"\rbillable_from\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\fbillableFrom\x12\x1c\n" +
 	"\tencrypted\x18\x11 \x01(\bR\tencrypted\x12\x16\n" +
-	"\x06backup\x18\x12 \x01(\bR\x06backup\"\x9f\x01\n" +
+	"\x06backup\x18\x12 \x01(\bR\x06backup\"\x96\x01\n" +
 	"\x11ManagedVMCpuUsage\x12\x12\n" +
-	"\x04cpus\x18\x01 \x01(\x04R\x04cpus\x12+\n" +
-	"\x11high_availability\x18\x02 \x01(\bR\x10highAvailability\x12\x12\n" +
+	"\x04cpus\x18\x01 \x01(\x04R\x04cpus\x12\"\n" +
+	"\favailability\x18\x02 \x01(\tR\favailability\x12\x12\n" +
 	"\x04gen1\x18\x03 \x01(\bR\x04gen1\x125\n" +
-	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\xa6\x01\n" +
+	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\x9d\x01\n" +
 	"\x14ManagedVMMemoryUsage\x12\x16\n" +
-	"\x06memory\x18\x01 \x01(\x04R\x06memory\x12+\n" +
-	"\x11high_availability\x18\x02 \x01(\bR\x10highAvailability\x12\x12\n" +
+	"\x06memory\x18\x01 \x01(\x04R\x06memory\x12\"\n" +
+	"\favailability\x18\x02 \x01(\tR\favailability\x12\x12\n" +
 	"\x04gen1\x18\x03 \x01(\bR\x04gen1\x125\n" +
 	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\xaa\x01\n" +
 	"\x13ManagedVMImageUsage\x12\x14\n" +
