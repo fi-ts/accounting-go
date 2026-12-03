@@ -38,17 +38,11 @@ message ManagedVM {
   string image = 6;
   string serviceclass = 7;
   string availability = 8;
-  repeated ManagedVMDisk disks = 9;
+  uint64 storage = 9;
   bool encrypted = 10;
   bool backup = 11;
   string hardware_platform = 12;
   repeated string snapshot_uuids = 13;
-}
-
-message ManagedVMDisk {
-  string uuid = 1;
-  uint64 size = 2;
-  string type = 3;
 }
 
 message ManagedVMUsageRequest {
@@ -76,7 +70,7 @@ message ManagedVMUsage {
   repeated ManagedVMCpuUsage cpu_usage = 8;
   repeated ManagedVMMemoryUsage memory_usage = 9;
   repeated ManagedVMImageUsage image_usage = 10;
-  repeated ManagedVMDiskUsage disk_usage = 11;
+  repeated ManagedVMStorageUsage storage_usage = 11;
   bool contract = 12;
   string order_number = 13;
   repeated string annotations = 14;
@@ -108,8 +102,8 @@ message ManagedVMImageUsage {
   google.protobuf.Duration lifetime = 4;
 }
 
-message ManagedVMDiskUsage {
-  ManagedVMDisk disk = 1;
+message ManagedVMStorageUsage {
+  uint64 storage = 1;
   google.protobuf.Duration lifetime = 2;
 }
 
