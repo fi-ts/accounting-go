@@ -42,11 +42,13 @@ message ManagedVM {
   bool encrypted = 10;
   bool backup = 11;
   string hardware_platform = 12;
+  repeated string snapshot_uuids = 13;
 }
 
 message ManagedVMDisk {
   string uuid = 1;
   uint64 size = 2;
+  string type = 3;
 }
 
 message ManagedVMUsageRequest {
@@ -60,13 +62,13 @@ message ManagedVMUsageResponse {
   google.protobuf.Timestamp from = 1;
   google.protobuf.Timestamp to = 2;
   repeated ManagedVMUsage usage = 3;
-  ManagedVMUsageAccumuluated accumulated_usage = 4;
+  ManagedVMUsageAccumulated accumulated_usage = 4;
 }
 
 message ManagedVMUsage {
   string tenant = 1;
   string tenant_name = 2;
-  string project_id = 3;
+  string projectid = 3;
   string vm_uuid = 4;
   string hostname = 5;
   string fqdn = 6;
@@ -82,6 +84,7 @@ message ManagedVMUsage {
   google.protobuf.Timestamp billable_from = 16;
   bool encrypted = 17;
   bool backup = 18;
+  repeated ManagedVMSnapshotUsage snapshot_usage = 19;
 }
 
 message ManagedVMCpuUsage {
@@ -106,11 +109,15 @@ message ManagedVMImageUsage {
 }
 
 message ManagedVMDiskUsage {
-  string uuid = 1;
-  uint64 size = 2;
-  google.protobuf.Duration lifetime = 3;
+  ManagedVMDisk disk = 1;
+  google.protobuf.Duration lifetime = 2;
 }
 
-message ManagedVMUsageAccumuluated {
+message ManagedVMSnapshotUsage {
+  string uuid = 1;
+  google.protobuf.Duration lifetime = 2;
+}
+
+message ManagedVMUsageAccumulated {
   google.protobuf.Duration lifetime = 1;
 }

@@ -154,6 +154,7 @@ type ManagedVM struct {
 	Encrypted        bool                   `protobuf:"varint,10,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
 	Backup           bool                   `protobuf:"varint,11,opt,name=backup,proto3" json:"backup,omitempty"`
 	HardwarePlatform string                 `protobuf:"bytes,12,opt,name=hardware_platform,json=hardwarePlatform,proto3" json:"hardware_platform,omitempty"`
+	SnapshotUuids    []string               `protobuf:"bytes,13,rep,name=snapshot_uuids,json=snapshotUuids,proto3" json:"snapshot_uuids,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -272,10 +273,18 @@ func (x *ManagedVM) GetHardwarePlatform() string {
 	return ""
 }
 
+func (x *ManagedVM) GetSnapshotUuids() []string {
+	if x != nil {
+		return x.SnapshotUuids
+	}
+	return nil
+}
+
 type ManagedVMDisk struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Uuid          string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	Size          uint64                 `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -322,6 +331,13 @@ func (x *ManagedVMDisk) GetSize() uint64 {
 		return x.Size
 	}
 	return 0
+}
+
+func (x *ManagedVMDisk) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
 }
 
 type ManagedVMUsageRequest struct {
@@ -393,11 +409,11 @@ func (x *ManagedVMUsageRequest) GetProjectid() string {
 }
 
 type ManagedVMUsageResponse struct {
-	state            protoimpl.MessageState      `protogen:"open.v1"`
-	From             *timestamppb.Timestamp      `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
-	To               *timestamppb.Timestamp      `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
-	Usage            []*ManagedVMUsage           `protobuf:"bytes,3,rep,name=usage,proto3" json:"usage,omitempty"`
-	AccumulatedUsage *ManagedVMUsageAccumuluated `protobuf:"bytes,4,opt,name=accumulated_usage,json=accumulatedUsage,proto3" json:"accumulated_usage,omitempty"`
+	state            protoimpl.MessageState     `protogen:"open.v1"`
+	From             *timestamppb.Timestamp     `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
+	To               *timestamppb.Timestamp     `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
+	Usage            []*ManagedVMUsage          `protobuf:"bytes,3,rep,name=usage,proto3" json:"usage,omitempty"`
+	AccumulatedUsage *ManagedVMUsageAccumulated `protobuf:"bytes,4,opt,name=accumulated_usage,json=accumulatedUsage,proto3" json:"accumulated_usage,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -453,7 +469,7 @@ func (x *ManagedVMUsageResponse) GetUsage() []*ManagedVMUsage {
 	return nil
 }
 
-func (x *ManagedVMUsageResponse) GetAccumulatedUsage() *ManagedVMUsageAccumuluated {
+func (x *ManagedVMUsageResponse) GetAccumulatedUsage() *ManagedVMUsageAccumulated {
 	if x != nil {
 		return x.AccumulatedUsage
 	}
@@ -461,25 +477,26 @@ func (x *ManagedVMUsageResponse) GetAccumulatedUsage() *ManagedVMUsageAccumuluat
 }
 
 type ManagedVMUsage struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Tenant        string                  `protobuf:"bytes,1,opt,name=tenant,proto3" json:"tenant,omitempty"`
-	TenantName    string                  `protobuf:"bytes,2,opt,name=tenant_name,json=tenantName,proto3" json:"tenant_name,omitempty"`
-	ProjectId     string                  `protobuf:"bytes,3,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	VmUuid        string                  `protobuf:"bytes,4,opt,name=vm_uuid,json=vmUuid,proto3" json:"vm_uuid,omitempty"`
-	Hostname      string                  `protobuf:"bytes,5,opt,name=hostname,proto3" json:"hostname,omitempty"`
-	Fqdn          string                  `protobuf:"bytes,6,opt,name=fqdn,proto3" json:"fqdn,omitempty"`
-	Lifetime      *durationpb.Duration    `protobuf:"bytes,7,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
-	CpuUsage      []*ManagedVMCpuUsage    `protobuf:"bytes,8,rep,name=cpu_usage,json=cpuUsage,proto3" json:"cpu_usage,omitempty"`
-	MemoryUsage   []*ManagedVMMemoryUsage `protobuf:"bytes,9,rep,name=memory_usage,json=memoryUsage,proto3" json:"memory_usage,omitempty"`
-	ImageUsage    []*ManagedVMImageUsage  `protobuf:"bytes,10,rep,name=image_usage,json=imageUsage,proto3" json:"image_usage,omitempty"`
-	DiskUsage     []*ManagedVMDiskUsage   `protobuf:"bytes,11,rep,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
-	Contract      bool                    `protobuf:"varint,12,opt,name=contract,proto3" json:"contract,omitempty"`
-	OrderNumber   string                  `protobuf:"bytes,13,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
-	Annotations   []string                `protobuf:"bytes,14,rep,name=annotations,proto3" json:"annotations,omitempty"`
-	Billable      bool                    `protobuf:"varint,15,opt,name=billable,proto3" json:"billable,omitempty"`
-	BillableFrom  *timestamppb.Timestamp  `protobuf:"bytes,16,opt,name=billable_from,json=billableFrom,proto3" json:"billable_from,omitempty"`
-	Encrypted     bool                    `protobuf:"varint,17,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
-	Backup        bool                    `protobuf:"varint,18,opt,name=backup,proto3" json:"backup,omitempty"`
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Tenant        string                    `protobuf:"bytes,1,opt,name=tenant,proto3" json:"tenant,omitempty"`
+	TenantName    string                    `protobuf:"bytes,2,opt,name=tenant_name,json=tenantName,proto3" json:"tenant_name,omitempty"`
+	Projectid     string                    `protobuf:"bytes,3,opt,name=projectid,proto3" json:"projectid,omitempty"`
+	VmUuid        string                    `protobuf:"bytes,4,opt,name=vm_uuid,json=vmUuid,proto3" json:"vm_uuid,omitempty"`
+	Hostname      string                    `protobuf:"bytes,5,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	Fqdn          string                    `protobuf:"bytes,6,opt,name=fqdn,proto3" json:"fqdn,omitempty"`
+	Lifetime      *durationpb.Duration      `protobuf:"bytes,7,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	CpuUsage      []*ManagedVMCpuUsage      `protobuf:"bytes,8,rep,name=cpu_usage,json=cpuUsage,proto3" json:"cpu_usage,omitempty"`
+	MemoryUsage   []*ManagedVMMemoryUsage   `protobuf:"bytes,9,rep,name=memory_usage,json=memoryUsage,proto3" json:"memory_usage,omitempty"`
+	ImageUsage    []*ManagedVMImageUsage    `protobuf:"bytes,10,rep,name=image_usage,json=imageUsage,proto3" json:"image_usage,omitempty"`
+	DiskUsage     []*ManagedVMDiskUsage     `protobuf:"bytes,11,rep,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
+	Contract      bool                      `protobuf:"varint,12,opt,name=contract,proto3" json:"contract,omitempty"`
+	OrderNumber   string                    `protobuf:"bytes,13,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
+	Annotations   []string                  `protobuf:"bytes,14,rep,name=annotations,proto3" json:"annotations,omitempty"`
+	Billable      bool                      `protobuf:"varint,15,opt,name=billable,proto3" json:"billable,omitempty"`
+	BillableFrom  *timestamppb.Timestamp    `protobuf:"bytes,16,opt,name=billable_from,json=billableFrom,proto3" json:"billable_from,omitempty"`
+	Encrypted     bool                      `protobuf:"varint,17,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
+	Backup        bool                      `protobuf:"varint,18,opt,name=backup,proto3" json:"backup,omitempty"`
+	SnapshotUsage []*ManagedVMSnapshotUsage `protobuf:"bytes,19,rep,name=snapshot_usage,json=snapshotUsage,proto3" json:"snapshot_usage,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -528,9 +545,9 @@ func (x *ManagedVMUsage) GetTenantName() string {
 	return ""
 }
 
-func (x *ManagedVMUsage) GetProjectId() string {
+func (x *ManagedVMUsage) GetProjectid() string {
 	if x != nil {
-		return x.ProjectId
+		return x.Projectid
 	}
 	return ""
 }
@@ -638,6 +655,13 @@ func (x *ManagedVMUsage) GetBackup() bool {
 		return x.Backup
 	}
 	return false
+}
+
+func (x *ManagedVMUsage) GetSnapshotUsage() []*ManagedVMSnapshotUsage {
+	if x != nil {
+		return x.SnapshotUsage
+	}
+	return nil
 }
 
 type ManagedVMCpuUsage struct {
@@ -846,9 +870,8 @@ func (x *ManagedVMImageUsage) GetLifetime() *durationpb.Duration {
 
 type ManagedVMDiskUsage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uuid          string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
-	Size          uint64                 `protobuf:"varint,2,opt,name=size,proto3" json:"size,omitempty"`
-	Lifetime      *durationpb.Duration   `protobuf:"bytes,3,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	Disk          *ManagedVMDisk         `protobuf:"bytes,1,opt,name=disk,proto3" json:"disk,omitempty"`
+	Lifetime      *durationpb.Duration   `protobuf:"bytes,2,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -883,18 +906,11 @@ func (*ManagedVMDiskUsage) Descriptor() ([]byte, []int) {
 	return file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *ManagedVMDiskUsage) GetUuid() string {
+func (x *ManagedVMDiskUsage) GetDisk() *ManagedVMDisk {
 	if x != nil {
-		return x.Uuid
+		return x.Disk
 	}
-	return ""
-}
-
-func (x *ManagedVMDiskUsage) GetSize() uint64 {
-	if x != nil {
-		return x.Size
-	}
-	return 0
+	return nil
 }
 
 func (x *ManagedVMDiskUsage) GetLifetime() *durationpb.Duration {
@@ -904,27 +920,28 @@ func (x *ManagedVMDiskUsage) GetLifetime() *durationpb.Duration {
 	return nil
 }
 
-type ManagedVMUsageAccumuluated struct {
+type ManagedVMSnapshotUsage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Lifetime      *durationpb.Duration   `protobuf:"bytes,1,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	Uuid          string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	Lifetime      *durationpb.Duration   `protobuf:"bytes,2,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ManagedVMUsageAccumuluated) Reset() {
-	*x = ManagedVMUsageAccumuluated{}
+func (x *ManagedVMSnapshotUsage) Reset() {
+	*x = ManagedVMSnapshotUsage{}
 	mi := &file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ManagedVMUsageAccumuluated) String() string {
+func (x *ManagedVMSnapshotUsage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ManagedVMUsageAccumuluated) ProtoMessage() {}
+func (*ManagedVMSnapshotUsage) ProtoMessage() {}
 
-func (x *ManagedVMUsageAccumuluated) ProtoReflect() protoreflect.Message {
+func (x *ManagedVMSnapshotUsage) ProtoReflect() protoreflect.Message {
 	mi := &file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -936,12 +953,63 @@ func (x *ManagedVMUsageAccumuluated) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ManagedVMUsageAccumuluated.ProtoReflect.Descriptor instead.
-func (*ManagedVMUsageAccumuluated) Descriptor() ([]byte, []int) {
+// Deprecated: Use ManagedVMSnapshotUsage.ProtoReflect.Descriptor instead.
+func (*ManagedVMSnapshotUsage) Descriptor() ([]byte, []int) {
 	return file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *ManagedVMUsageAccumuluated) GetLifetime() *durationpb.Duration {
+func (x *ManagedVMSnapshotUsage) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+func (x *ManagedVMSnapshotUsage) GetLifetime() *durationpb.Duration {
+	if x != nil {
+		return x.Lifetime
+	}
+	return nil
+}
+
+type ManagedVMUsageAccumulated struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Lifetime      *durationpb.Duration   `protobuf:"bytes,1,opt,name=lifetime,proto3" json:"lifetime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManagedVMUsageAccumulated) Reset() {
+	*x = ManagedVMUsageAccumulated{}
+	mi := &file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedVMUsageAccumulated) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedVMUsageAccumulated) ProtoMessage() {}
+
+func (x *ManagedVMUsageAccumulated) ProtoReflect() protoreflect.Message {
+	mi := &file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedVMUsageAccumulated.ProtoReflect.Descriptor instead.
+func (*ManagedVMUsageAccumulated) Descriptor() ([]byte, []int) {
+	return file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ManagedVMUsageAccumulated) GetLifetime() *durationpb.Duration {
 	if x != nil {
 		return x.Lifetime
 	}
@@ -966,7 +1034,7 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\t \x01(\bR\bbillable\x12D\n" +
 	"\rbillable_from\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampH\x00R\fbillableFrom\x88\x01\x01B\x10\n" +
-	"\x0e_billable_from\"\xfd\x02\n" +
+	"\x0e_billable_from\"\xa4\x03\n" +
 	"\tManagedVM\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x12\n" +
@@ -980,10 +1048,12 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\tencrypted\x18\n" +
 	" \x01(\bR\tencrypted\x12\x16\n" +
 	"\x06backup\x18\v \x01(\bR\x06backup\x12+\n" +
-	"\x11hardware_platform\x18\f \x01(\tR\x10hardwarePlatform\"7\n" +
+	"\x11hardware_platform\x18\f \x01(\tR\x10hardwarePlatform\x12%\n" +
+	"\x0esnapshot_uuids\x18\r \x03(\tR\rsnapshotUuids\"K\n" +
 	"\rManagedVMDisk\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x12\n" +
-	"\x04size\x18\x02 \x01(\x04R\x04size\"\xcc\x01\n" +
+	"\x04size\x18\x02 \x01(\x04R\x04size\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\"\xcc\x01\n" +
 	"\x15ManagedVMUsageRequest\x12.\n" +
 	"\x04from\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
 	"\x02to\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02to\x12\x1b\n" +
@@ -991,18 +1061,17 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\tprojectid\x18\x04 \x01(\tH\x01R\tprojectid\x88\x01\x01B\t\n" +
 	"\a_tenantB\f\n" +
 	"\n" +
-	"_projectid\"\x9b\x02\n" +
+	"_projectid\"\x9a\x02\n" +
 	"\x16ManagedVMUsageResponse\x12.\n" +
 	"\x04from\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
 	"\x02to\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02to\x12@\n" +
-	"\x05usage\x18\x03 \x03(\v2*.fits.api.accounting.mvm.v1.ManagedVMUsageR\x05usage\x12c\n" +
-	"\x11accumulated_usage\x18\x04 \x01(\v26.fits.api.accounting.mvm.v1.ManagedVMUsageAccumuluatedR\x10accumulatedUsage\"\x9e\x06\n" +
+	"\x05usage\x18\x03 \x03(\v2*.fits.api.accounting.mvm.v1.ManagedVMUsageR\x05usage\x12b\n" +
+	"\x11accumulated_usage\x18\x04 \x01(\v25.fits.api.accounting.mvm.v1.ManagedVMUsageAccumulatedR\x10accumulatedUsage\"\xf8\x06\n" +
 	"\x0eManagedVMUsage\x12\x16\n" +
 	"\x06tenant\x18\x01 \x01(\tR\x06tenant\x12\x1f\n" +
 	"\vtenant_name\x18\x02 \x01(\tR\n" +
-	"tenantName\x12\x1d\n" +
-	"\n" +
-	"project_id\x18\x03 \x01(\tR\tprojectId\x12\x17\n" +
+	"tenantName\x12\x1c\n" +
+	"\tprojectid\x18\x03 \x01(\tR\tprojectid\x12\x17\n" +
 	"\avm_uuid\x18\x04 \x01(\tR\x06vmUuid\x12\x1a\n" +
 	"\bhostname\x18\x05 \x01(\tR\bhostname\x12\x12\n" +
 	"\x04fqdn\x18\x06 \x01(\tR\x04fqdn\x125\n" +
@@ -1020,7 +1089,8 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\bbillable\x18\x0f \x01(\bR\bbillable\x12?\n" +
 	"\rbillable_from\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\fbillableFrom\x12\x1c\n" +
 	"\tencrypted\x18\x11 \x01(\bR\tencrypted\x12\x16\n" +
-	"\x06backup\x18\x12 \x01(\bR\x06backup\"\xaf\x01\n" +
+	"\x06backup\x18\x12 \x01(\bR\x06backup\x12Y\n" +
+	"\x0esnapshot_usage\x18\x13 \x03(\v22.fits.api.accounting.mvm.v1.ManagedVMSnapshotUsageR\rsnapshotUsage\"\xaf\x01\n" +
 	"\x11ManagedVMCpuUsage\x12\x12\n" +
 	"\x04cpus\x18\x01 \x01(\x04R\x04cpus\x12\"\n" +
 	"\favailability\x18\x02 \x01(\tR\favailability\x12+\n" +
@@ -1035,12 +1105,14 @@ const file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc = "" +
 	"\x05image\x18\x01 \x01(\tR\x05image\x12\"\n" +
 	"\fserviceclass\x18\x02 \x01(\tR\fserviceclass\x12\"\n" +
 	"\favailability\x18\x03 \x01(\tR\favailability\x125\n" +
-	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"s\n" +
-	"\x12ManagedVMDiskUsage\x12\x12\n" +
-	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x12\n" +
-	"\x04size\x18\x02 \x01(\x04R\x04size\x125\n" +
-	"\blifetime\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"S\n" +
-	"\x1aManagedVMUsageAccumuluated\x125\n" +
+	"\blifetime\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"\x8a\x01\n" +
+	"\x12ManagedVMDiskUsage\x12=\n" +
+	"\x04disk\x18\x01 \x01(\v2).fits.api.accounting.mvm.v1.ManagedVMDiskR\x04disk\x125\n" +
+	"\blifetime\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"c\n" +
+	"\x16ManagedVMSnapshotUsage\x12\x12\n" +
+	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x125\n" +
+	"\blifetime\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\blifetime\"R\n" +
+	"\x19ManagedVMUsageAccumulated\x125\n" +
 	"\blifetime\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\blifetime2\xf1\x02\n" +
 	"\x10ManagedVMService\x12L\n" +
 	"\x05Added\x12+.fits.api.accounting.mvm.v1.ManagedVMReport\x1a\x16.google.protobuf.Empty\x12O\n" +
@@ -1060,58 +1132,62 @@ func file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDescGZIP() []byte {
 	return file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDescData
 }
 
-var file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_fits_api_accounting_mvm_v1_managed_vm_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_fits_api_accounting_mvm_v1_managed_vm_proto_goTypes = []any{
-	(*ManagedVMReport)(nil),            // 0: fits.api.accounting.mvm.v1.ManagedVMReport
-	(*ManagedVM)(nil),                  // 1: fits.api.accounting.mvm.v1.ManagedVM
-	(*ManagedVMDisk)(nil),              // 2: fits.api.accounting.mvm.v1.ManagedVMDisk
-	(*ManagedVMUsageRequest)(nil),      // 3: fits.api.accounting.mvm.v1.ManagedVMUsageRequest
-	(*ManagedVMUsageResponse)(nil),     // 4: fits.api.accounting.mvm.v1.ManagedVMUsageResponse
-	(*ManagedVMUsage)(nil),             // 5: fits.api.accounting.mvm.v1.ManagedVMUsage
-	(*ManagedVMCpuUsage)(nil),          // 6: fits.api.accounting.mvm.v1.ManagedVMCpuUsage
-	(*ManagedVMMemoryUsage)(nil),       // 7: fits.api.accounting.mvm.v1.ManagedVMMemoryUsage
-	(*ManagedVMImageUsage)(nil),        // 8: fits.api.accounting.mvm.v1.ManagedVMImageUsage
-	(*ManagedVMDiskUsage)(nil),         // 9: fits.api.accounting.mvm.v1.ManagedVMDiskUsage
-	(*ManagedVMUsageAccumuluated)(nil), // 10: fits.api.accounting.mvm.v1.ManagedVMUsageAccumuluated
-	(*timestamppb.Timestamp)(nil),      // 11: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),        // 12: google.protobuf.Duration
-	(*emptypb.Empty)(nil),              // 13: google.protobuf.Empty
+	(*ManagedVMReport)(nil),           // 0: fits.api.accounting.mvm.v1.ManagedVMReport
+	(*ManagedVM)(nil),                 // 1: fits.api.accounting.mvm.v1.ManagedVM
+	(*ManagedVMDisk)(nil),             // 2: fits.api.accounting.mvm.v1.ManagedVMDisk
+	(*ManagedVMUsageRequest)(nil),     // 3: fits.api.accounting.mvm.v1.ManagedVMUsageRequest
+	(*ManagedVMUsageResponse)(nil),    // 4: fits.api.accounting.mvm.v1.ManagedVMUsageResponse
+	(*ManagedVMUsage)(nil),            // 5: fits.api.accounting.mvm.v1.ManagedVMUsage
+	(*ManagedVMCpuUsage)(nil),         // 6: fits.api.accounting.mvm.v1.ManagedVMCpuUsage
+	(*ManagedVMMemoryUsage)(nil),      // 7: fits.api.accounting.mvm.v1.ManagedVMMemoryUsage
+	(*ManagedVMImageUsage)(nil),       // 8: fits.api.accounting.mvm.v1.ManagedVMImageUsage
+	(*ManagedVMDiskUsage)(nil),        // 9: fits.api.accounting.mvm.v1.ManagedVMDiskUsage
+	(*ManagedVMSnapshotUsage)(nil),    // 10: fits.api.accounting.mvm.v1.ManagedVMSnapshotUsage
+	(*ManagedVMUsageAccumulated)(nil), // 11: fits.api.accounting.mvm.v1.ManagedVMUsageAccumulated
+	(*timestamppb.Timestamp)(nil),     // 12: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),       // 13: google.protobuf.Duration
+	(*emptypb.Empty)(nil),             // 14: google.protobuf.Empty
 }
 var file_fits_api_accounting_mvm_v1_managed_vm_proto_depIdxs = []int32{
-	11, // 0: fits.api.accounting.mvm.v1.ManagedVMReport.timestamp:type_name -> google.protobuf.Timestamp
+	12, // 0: fits.api.accounting.mvm.v1.ManagedVMReport.timestamp:type_name -> google.protobuf.Timestamp
 	1,  // 1: fits.api.accounting.mvm.v1.ManagedVMReport.vm:type_name -> fits.api.accounting.mvm.v1.ManagedVM
-	11, // 2: fits.api.accounting.mvm.v1.ManagedVMReport.billable_from:type_name -> google.protobuf.Timestamp
+	12, // 2: fits.api.accounting.mvm.v1.ManagedVMReport.billable_from:type_name -> google.protobuf.Timestamp
 	2,  // 3: fits.api.accounting.mvm.v1.ManagedVM.disks:type_name -> fits.api.accounting.mvm.v1.ManagedVMDisk
-	11, // 4: fits.api.accounting.mvm.v1.ManagedVMUsageRequest.from:type_name -> google.protobuf.Timestamp
-	11, // 5: fits.api.accounting.mvm.v1.ManagedVMUsageRequest.to:type_name -> google.protobuf.Timestamp
-	11, // 6: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.from:type_name -> google.protobuf.Timestamp
-	11, // 7: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.to:type_name -> google.protobuf.Timestamp
+	12, // 4: fits.api.accounting.mvm.v1.ManagedVMUsageRequest.from:type_name -> google.protobuf.Timestamp
+	12, // 5: fits.api.accounting.mvm.v1.ManagedVMUsageRequest.to:type_name -> google.protobuf.Timestamp
+	12, // 6: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.from:type_name -> google.protobuf.Timestamp
+	12, // 7: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.to:type_name -> google.protobuf.Timestamp
 	5,  // 8: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMUsage
-	10, // 9: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.accumulated_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMUsageAccumuluated
-	12, // 10: fits.api.accounting.mvm.v1.ManagedVMUsage.lifetime:type_name -> google.protobuf.Duration
+	11, // 9: fits.api.accounting.mvm.v1.ManagedVMUsageResponse.accumulated_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMUsageAccumulated
+	13, // 10: fits.api.accounting.mvm.v1.ManagedVMUsage.lifetime:type_name -> google.protobuf.Duration
 	6,  // 11: fits.api.accounting.mvm.v1.ManagedVMUsage.cpu_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMCpuUsage
 	7,  // 12: fits.api.accounting.mvm.v1.ManagedVMUsage.memory_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMMemoryUsage
 	8,  // 13: fits.api.accounting.mvm.v1.ManagedVMUsage.image_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMImageUsage
 	9,  // 14: fits.api.accounting.mvm.v1.ManagedVMUsage.disk_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMDiskUsage
-	11, // 15: fits.api.accounting.mvm.v1.ManagedVMUsage.billable_from:type_name -> google.protobuf.Timestamp
-	12, // 16: fits.api.accounting.mvm.v1.ManagedVMCpuUsage.lifetime:type_name -> google.protobuf.Duration
-	12, // 17: fits.api.accounting.mvm.v1.ManagedVMMemoryUsage.lifetime:type_name -> google.protobuf.Duration
-	12, // 18: fits.api.accounting.mvm.v1.ManagedVMImageUsage.lifetime:type_name -> google.protobuf.Duration
-	12, // 19: fits.api.accounting.mvm.v1.ManagedVMDiskUsage.lifetime:type_name -> google.protobuf.Duration
-	12, // 20: fits.api.accounting.mvm.v1.ManagedVMUsageAccumuluated.lifetime:type_name -> google.protobuf.Duration
-	0,  // 21: fits.api.accounting.mvm.v1.ManagedVMService.Added:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
-	0,  // 22: fits.api.accounting.mvm.v1.ManagedVMService.Modified:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
-	0,  // 23: fits.api.accounting.mvm.v1.ManagedVMService.Deleted:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
-	3,  // 24: fits.api.accounting.mvm.v1.ManagedVMService.Usage:input_type -> fits.api.accounting.mvm.v1.ManagedVMUsageRequest
-	13, // 25: fits.api.accounting.mvm.v1.ManagedVMService.Added:output_type -> google.protobuf.Empty
-	13, // 26: fits.api.accounting.mvm.v1.ManagedVMService.Modified:output_type -> google.protobuf.Empty
-	13, // 27: fits.api.accounting.mvm.v1.ManagedVMService.Deleted:output_type -> google.protobuf.Empty
-	4,  // 28: fits.api.accounting.mvm.v1.ManagedVMService.Usage:output_type -> fits.api.accounting.mvm.v1.ManagedVMUsageResponse
-	25, // [25:29] is the sub-list for method output_type
-	21, // [21:25] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	12, // 15: fits.api.accounting.mvm.v1.ManagedVMUsage.billable_from:type_name -> google.protobuf.Timestamp
+	10, // 16: fits.api.accounting.mvm.v1.ManagedVMUsage.snapshot_usage:type_name -> fits.api.accounting.mvm.v1.ManagedVMSnapshotUsage
+	13, // 17: fits.api.accounting.mvm.v1.ManagedVMCpuUsage.lifetime:type_name -> google.protobuf.Duration
+	13, // 18: fits.api.accounting.mvm.v1.ManagedVMMemoryUsage.lifetime:type_name -> google.protobuf.Duration
+	13, // 19: fits.api.accounting.mvm.v1.ManagedVMImageUsage.lifetime:type_name -> google.protobuf.Duration
+	2,  // 20: fits.api.accounting.mvm.v1.ManagedVMDiskUsage.disk:type_name -> fits.api.accounting.mvm.v1.ManagedVMDisk
+	13, // 21: fits.api.accounting.mvm.v1.ManagedVMDiskUsage.lifetime:type_name -> google.protobuf.Duration
+	13, // 22: fits.api.accounting.mvm.v1.ManagedVMSnapshotUsage.lifetime:type_name -> google.protobuf.Duration
+	13, // 23: fits.api.accounting.mvm.v1.ManagedVMUsageAccumulated.lifetime:type_name -> google.protobuf.Duration
+	0,  // 24: fits.api.accounting.mvm.v1.ManagedVMService.Added:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
+	0,  // 25: fits.api.accounting.mvm.v1.ManagedVMService.Modified:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
+	0,  // 26: fits.api.accounting.mvm.v1.ManagedVMService.Deleted:input_type -> fits.api.accounting.mvm.v1.ManagedVMReport
+	3,  // 27: fits.api.accounting.mvm.v1.ManagedVMService.Usage:input_type -> fits.api.accounting.mvm.v1.ManagedVMUsageRequest
+	14, // 28: fits.api.accounting.mvm.v1.ManagedVMService.Added:output_type -> google.protobuf.Empty
+	14, // 29: fits.api.accounting.mvm.v1.ManagedVMService.Modified:output_type -> google.protobuf.Empty
+	14, // 30: fits.api.accounting.mvm.v1.ManagedVMService.Deleted:output_type -> google.protobuf.Empty
+	4,  // 31: fits.api.accounting.mvm.v1.ManagedVMService.Usage:output_type -> fits.api.accounting.mvm.v1.ManagedVMUsageResponse
+	28, // [28:32] is the sub-list for method output_type
+	24, // [24:28] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_fits_api_accounting_mvm_v1_managed_vm_proto_init() }
@@ -1127,7 +1203,7 @@ func file_fits_api_accounting_mvm_v1_managed_vm_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc), len(file_fits_api_accounting_mvm_v1_managed_vm_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
